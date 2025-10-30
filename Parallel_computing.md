@@ -1,7 +1,7 @@
 PHYS 515 - Data Analysis
 
 ## Access to virtual research platform
-For the homework and assignemnt you will use the PPMstar virtual research platform at
+For the homework and assignment you will use the PPMstar virtual research platform at
 https://www.ppmstar.org.
 
 Use the _PPMstar Collaborate_ hub as shown below:
@@ -18,7 +18,7 @@ Have a look at the `README_ppmstar.ipynb` notebook for information on how the vi
 
 ![image-20231120113719033](md.assets/image-20231120113719033.png)
 
-Most importantly: your home directory is not persitent. Make yourself a work directory in `/user/scratch14_ppmstar`. Clone the repository into that work space using the command line. Navigate to that directory in the JupyterLab file manager to the left of the JupyterLab screen.
+Most importantly: your home directory is not persistent. Make yourself a work directory in `/user/scratch14_ppmstar`. Clone the repository into that work space using the command line. Navigate to that directory in the JupyterLab file manager to the left of the JupyterLab screen.
 
 Github repo: https://github.com/UVic-CompPhys/PHYS515
 
@@ -62,7 +62,7 @@ Here is a screenshot of the terminal output of the `sbatch` terminal command on 
 
 #### Software layers on top of the hardware
 
-We can distringuish different layers in the computer infrastructure which together deliver an application to the user. The bottom layer is the hardware. It is controlled and interacted with via the operating system. On top of the operating system are one or more layers of application software. Finally the user is interacting with the _user-facing_ software application layer.
+We can distinguish different layers in the computer infrastructure which together deliver an application to the user. The bottom layer is the hardware. It is controlled and interacted with via the operating system. On top of the operating system are one or more layers of application software. Finally the user is interacting with the _user-facing_ software application layer.
 
  <img src="md.assets/1024px-Operating_system_placement_(software).svg.png" alt="1024px-Operating_system_placement_(software).svg" style="zoom:50%;" />
 
@@ -98,12 +98,12 @@ Flynn's Taxonomy classifies computer architectures based on the number of instru
 * Latency and bandwidth
 * Speedup, efficiency, cost
   * Strong scaling: speedup with the same problem size but increasing number of threads
-  * Week scaling: speedup (at the thread-limit of efficiency) with increasing problem size
+  * Weak scaling: speedup (at the thread-limit of efficiency) with increasing problem size
 
-* Almdahl's law
+* Amdahl's law
   * find the maximum improvement in speed that can be achieved by parallelizing a portion of an algorithm
   * speedup of a program is limited by the time spent on the non-parallelizable portion of the task
-  * Speedup = $1/(1-P)+P/N$ where $P$ is the proportion of the program that can be parallelized, and $N$ is the number of processors.
+  * Speedup = $\frac{1}{(1-P) + \frac{P}{N}}$ where $P$ is the proportion of the program that can be parallelized, and $N$ is the number of processors.
 
 
 ### SIMD: vector processing 
@@ -179,7 +179,7 @@ program hello_mpi
 end program hello_mpi
 ```
 
-* safe into file with name `mpi_example.f90`
+* save into file with name `mpi_example.f90`
 * load `mpi` and `fortran` compiler modules 
   * on cluster find with `module spider` command
   * on Niagara:
@@ -391,19 +391,13 @@ $$
 2. **Radiative Transfer:**
    Solving the radiative transfer equation requires integrating shared data across spatial or angular grids:
    $$
-   \frac{dI_
-   u}{dx} = -\kappa_
-   u I_
-   u + \kappa_
-   u S_
-   u.
+   \frac{dI_\nu}{dx} = -\kappa_\nu I_\nu + \kappa_\nu S_\nu.
    $$
 
 3. **Poisson Equation:**
    Iterative solvers like Gauss-Seidel update shared arrays for the potential:
    $$
-   \frac{d^2\Phi}{dx^2} = \frac{\Phi_{i-1} - 2\Phi_i + \Phi_{i+1}}{dx^2} = 4 \pi G 
-   \rho_i.
+   \frac{d^2\Phi}{dx^2} = \frac{\Phi_{i-1} - 2\Phi_i + \Phi_{i+1}}{dx^2} = 4 \pi G \rho_i.
    $$
 
 **Distributed memory** excels when the problem can be partitioned into independent domains with minimal overlap or communication, enabling scalability across nodes, for example:
@@ -431,16 +425,16 @@ Use **OpenMP** when the problem requires frequent shared access to data (e.g., g
   * simulation that involves both computation-intensive and data-intensive tasks, where some processors run computation-heavy algorithms while others handle data processing or analysis
   * e. g. most processes do computation in teams, but team leaders or admins do data compression, prepare images, and perform in-code pre-processing
   * this can substantially reduce data storage needs
-* _Embarrasingly parallel_ tasks  
+* _Embarrassingly parallel_ tasks
   *  little or no effort is needed to separate the problem into a number of parallel tasks that require no communication among them
-  * often SPMD, only challange may be _load balancing_ if tasks are different length
+  * often SPMD, only challenge may be _load balancing_ if tasks are different length
 
 ## Threading in Bash
 
-Bash is a common 
+Bash is a common:
 
 * User interface for accessing an operating system's services at the _terminal_
-* But is is also a powerdul scripting language that allows users to write complex programs (scripts) that can automate tasks, manage system operations, and more.
+* But it is also a powerful scripting language that allows users to write complex programs (scripts) that can automate tasks, manage system operations, and more.
 
 Common concepts for efficiency are threading (using multiple processes), caching and indexing, pre-empting, prioritization and load balancing. 
 
@@ -466,7 +460,7 @@ Don't be afraid of the queue. It is a wonderful tool and gives you access to a v
 These are examples from the Digital Alliance computer _niagara_ but they would work very similar or identical on other big compute clusters, such as `cedar`.
 
 * Request an interactive node: `debugjob` 
-* If you need more than one or for a longer time try adding this function to your `.basrhc` or `.bash_alias`
+* If you need more than one or for a longer time try adding this function to your `.bashrc` or `.bash_alias`
 
 ```shell
 int_node(){
